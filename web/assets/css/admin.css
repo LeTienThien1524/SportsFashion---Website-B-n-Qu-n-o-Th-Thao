@@ -1,0 +1,575 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : Oct 20, 2025, 4:31:42 PM
+    Author     : Le Tien Thien
+*/
+
+/* ===== BIẾN MÀU (THEME) ===== */
+:root {
+    --primary-color: #b71c1c; /* Màu đỏ chủ đạo */
+    --menu-color: #d32f2f;
+    --menu-hover: #b71c1c;
+    --light-color: #fff;
+    --border-color: #ddd;
+    --font-family: 'Segoe UI', sans-serif;
+    --shadow: 0 3px 8px rgba(0,0,0,0.1);
+    --bg-light: #f8f9fa;
+    --text-dark: #222;
+
+    /* Màu cho các nút và trạng thái */
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --info-color: #17a2b8;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+}
+
+/* ===== GLOBAL ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+* {
+    box-sizing: border-box; /* (BỔ SUNG) */
+}
+
+/* ===== (BỔ SUNG) NÚT BẤM CHUNG (Class .btn) ===== */
+/* Áp dụng cho cả <button> và <a> */
+.btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--light-color);
+    background-color: var(--primary-color);
+    transition: all 0.3s ease;
+    text-decoration: none; /* Dành cho thẻ <a> */
+    display: inline-flex;
+    align-items: center;
+    gap: 5px; /* Khoảng cách giữa icon và text */
+}
+.btn:hover {
+    background-color: #a31515;
+    transform: translateY(-1px);
+}
+/* Các biến thể nút */
+.btn-primary {
+    background-color: var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: #a31515;
+}
+
+.btn-edit {
+    background-color: var(--info-color);
+}
+.btn-edit:hover {
+    background-color: #138496;
+}
+
+.btn-delete {
+    background-color: var(--danger-color);
+}
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+}
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+
+/* ===== BỐ CỤC CHUNG ===== */
+.admin-container {
+    display: flex;
+    flex-direction: column; /* Cho phép footer đẩy xuống dưới */
+    min-height: 100vh;
+}
+
+/* ===== THANH SIDEBAR (MENU BÊN TRÁI) ===== */
+.admin-sidebar {
+    width: 230px;
+    background-color: var(--menu-color);
+    color: var(--light-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+}
+.sidebar-header {
+    padding: 20px;
+    text-align: center;
+    background-color: var(--primary-color);
+}
+.sidebar-header img {
+    max-width: 150px;
+}
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1; /* Đẩy menu xuống dưới */
+}
+.sidebar-menu li a {
+    display: block;
+    padding: 15px 20px;
+    color: var(--light-color);
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 15px;
+    border-left: 4px solid transparent; /* (BỔ SUNG) */
+}
+/* (SỬA) Thêm hiệu ứng hover cho border */
+.sidebar-menu li a:hover {
+    background-color: var(--menu-hover);
+    border-left: 4px solid var(--light-color); /* (BỔ SUNG) */
+}
+.sidebar-menu li a.active {
+    background-color: var(--primary-color);
+    border-left: 4px solid #fff;
+    font-weight: 600;
+}
+/* (BỔ SUNG) Căn chỉnh icon menu */
+.sidebar-menu li a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+
+/* ===== NỘI DUNG CHÍNH (BÊN PHẢI) ===== */
+.admin-main {
+    margin-left: 230px;
+    flex: 1; /* Quan trọng: Giúp nội dung chính co giãn */
+    padding: 25px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex; /* (BỔ SUNG) */
+    flex-direction: column; /* (BỔ SUNG) */
+}
+
+/* (BỔ SUNG) Wrapper cho nội dung (trừ topbar) */
+.admin-content {
+    flex: 1; /* Đẩy footer xuống dưới */
+}
+
+/* ===== THANH TOPBAR (HEADER CỦA MAIN) ===== */
+.admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--light-color);
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+.admin-topbar h1 {
+    margin: 0;
+    font-size: 1.6em;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95em;
+    color: #333;
+}
+/* (SỬA) Logout-btn dùng class .btn */
+.logout-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+}
+.logout-btn:hover {
+    background-color: #a31515; /* Sửa */
+}
+
+/* ===== (BỔ SUNG) CONTENT HEADER (Tiêu đề + Nút Thêm) ===== */
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+    flex-wrap: wrap; /* Cho phép rớt dòng */
+    gap: 10px; /* Khoảng cách giữa các item */
+}
+.content-header h2 {
+    margin: 0;
+    flex-grow: 1; /* H2 chiếm không gian */
+}
+/* (BỔ SUNG) Thanh tìm kiếm */
+.search-form {
+    display: flex;
+    margin-left: auto; /* Đẩy về bên phải */
+}
+.search-form input[type="text"] {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px 0 0 6px; /* Bo góc trái */
+    outline: none;
+    font-size: 14px;
+    width: 250px;
+}
+.search-form input[type="text"]:focus {
+    border-color: var(--primary-color);
+}
+.search-form button {
+    padding: 8px 12px;
+    border: none;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    border-radius: 0 6px 6px 0; /* Bo góc phải */
+    font-size: 14px;
+}
+.search-form button:hover {
+    background-color: #a31515;
+}
+
+
+/* ===== BẢNG DỮ LIỆU CHUNG ===== */
+/* (BỔ SUNG) Wrapper cho bảng (từ div inline style) */
+.table-wrapper {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--light-color);
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    overflow: hidden; /* Giúp bo góc cho table */
+    min-width: 800px; /* (BỔ SUNG) */
+}
+table th, table td {
+    padding: 12px 15px;
+    border: 1px solid var(--border-color); /* Giữ nguyên style của bạn */
+    text-align: left;
+    font-size: 14px;
+    vertical-align: middle; /* (BỔ SUNG) */
+}
+table th {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    font-weight: 600;
+}
+table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+table tr:hover {
+    background-color: #f1f1f1;
+}
+table img {
+    width: 60px; /* (SỬA) Giảm size ảnh */
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-color); /* (BỔ SUNG) */
+}
+/* (BỔ SUNG) Style cho cột Actions */
+td.actions {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+/* (SỬA) Style cho nút Sửa/Xóa/Chi tiết trong bảng */
+/* Xóa 'table button' chung */
+table .actions .btn,
+table .actions button {
+    padding: 5px 10px;
+    font-size: 13px;
+    margin-right: 5px;
+}
+table .actions form {
+    margin: 0; /* (BỔ SUNG) */
+}
+
+
+/* ===================================================
+    CSS CHO BADGES (ĐÃ SỬA THEO YÊU CẦU)
+======================================================
+*/
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: uppercase;
+    white-space: nowrap; /* (BỔ SUNG) */
+}
+
+/* === (ĐIỀU CHỈNH) Bỏ hiệu ứng/style cho badge Quyền === */
+.badge-admin,
+.badge-user {
+    background-color: transparent;
+    color: inherit; /* Lấy màu chữ của bảng */
+    font-weight: normal; /* Bỏ in đậm */
+    text-transform: none; /* Bỏ in hoa */
+    padding: 0;
+    font-size: 14px; /* Giữ kích thước chữ như trong bảng */
+}
+
+/* Trạng thái đơn hàng (VẪN GIỮ NGUYÊN) */
+.badge-chờ,
+.badge-chờ-xử-lý {
+    background-color: var(--warning-color);
+    color: #212529;
+}
+.badge-đang-giao {
+    background-color: var(--info-color);
+}
+.badge-đã-giao {
+    background-color: var(--success-color);
+}
+.badge-đã-hủy {
+    background-color: var(--danger-color);
+}
+
+
+/* ===== (BỔ SUNG) FORM (Trang Add/Edit) ===== */
+.admin-form {
+    background-color: var(--light-color);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    max-width: 900px;
+    margin: 0 auto;
+}
+.admin-form fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+.admin-form legend {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--primary-color);
+    padding: 0 10px;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group input[type="file"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+    font-family: var(--font-family);
+    transition: all 0.3s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(183, 28, 28, 0.4);
+}
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+.form-group small {
+    color: #666;
+    font-size: 12px;
+}
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+/* (BỔ SUNG) Form chi tiết Size/Số lượng (trang Product) */
+#size-inventory-list .size-inventory-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+#size-inventory-list .size-inventory-item input {
+    flex: 1; /* Input chiếm không gian chính */
+}
+#size-inventory-list .size-inventory-item .btn-delete {
+    flex-shrink: 0; /* Nút xóa không bị co lại */
+}
+
+
+/* ===== FOOTER ===== */
+.admin-footer {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    text-align: center;
+    padding: 12px;
+    margin-top: auto; /* Đẩy footer xuống dưới cùng */
+    font-size: 0.95rem;
+    margin-left: 230px; /* Phải khớp với sidebar */
+}
+
+/* ===================================================
+    CSS DÀNH RIÊNG CHO TRANG DASHBOARD (ĐÃ THU NHỎ LẠI)
+======================================================
+*/
+.dashboard-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px; /* (GIẢM) Giảm khoảng cách thẻ */
+    margin-bottom: 25px;
+}
+/* Thẻ thống kê (card) */
+.card {
+    background-color: var(--light-color);
+    padding: 15px; /* (GIẢM) Giảm padding thẻ */
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 15px; /* (GIẢM) Giảm khoảng cách icon và text */
+    transition: all 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+/* Icon trong card */
+.card .icon {
+    font-size: 1.8em; /* (GIẢM) Giảm cỡ icon */
+    border-radius: 50%; /* Bo tròn */
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; /* (GIẢM) Giảm kích thước vòng tròn */
+    height: 40px; /* (GIẢM) Giảm kích thước vòng tròn */
+    flex-shrink: 0;
+}
+
+/* Thông tin (số liệu) trong card */
+.card .info h3 {
+    margin: 0;
+    font-size: 1.8em; /* (GIẢM) Giảm cỡ chữ số liệu */
+    color: var(--text-dark);
+}
+.card .info p {
+    margin: 0;
+    color: #666;
+    font-size: 0.95em; /* (GIẢM) Giảm cỡ chữ mô tả */
+}
+
+/* Màu sắc riêng cho từng card */
+.card.user .icon {
+    background-color: #3498db;
+} /* Blue */
+.card.category .icon {
+    background-color: #9b59b6;
+} /* Purple */
+.card.product .icon {
+    background-color: #2ecc71;
+} /* Green */
+.card.order .icon {
+    background-color: #e67e22;
+} /* Orange */
+.card.revenue .icon {
+    background-color: #f1c40f;
+}
+
+.recent-orders h2,
+.chart-section h2 {
+    font-size: 1.4em;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+/* ===== SỬA ĐỔI CHIỀU CAO BIỂU ĐỒ ===== */
+.chart-box {
+    background-color: var(--light-color);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    height: 450px; /* <== THÊM DÒNG NÀY ĐỂ SET CHIỀU CAO CỐ ĐỊNH */
+}
+
+/* ===== PHẦN THÊM MỚI ĐỂ CHIA 2 CỘT BIỂU ĐỒ ===== */
+.chart-grid {
+    display: grid;
+    /* Tự động chia cột:
+     - Tạo các cột có chiều rộng tối thiểu 400px.
+     - Nếu đủ chỗ (ví dụ: màn hình > 825px) sẽ chia 2 cột.
+     - Nếu không đủ chỗ, sẽ tự động xếp chồng (1 cột).
+    */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px; /* Khoảng cách giữa 2 biểu đồ */
+    margin-top: 25px; /* Khoảng cách với bảng "Đơn hàng gần đây" */
+}
+/* Xóa margin-bottom mặc định của chart-section khi nằm trong grid */
+.chart-grid > .chart-section {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+    CSS CHO THÔNG BÁO (FLASH MESSAGE)
+========================================= */
+.flash-message {
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    font-size: 15px;
+}
+.flash-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+.flash-error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}

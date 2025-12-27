@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>SPORTS FASHION - Shop Quần Áo Thể Thao</title>
+        <link rel="icon" href="assets/image/Logo_Sports_Fashion.png" />
+        <link href="assets/css/style.css" rel="stylesheet" type="text/css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            integrity="sha512-..."
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+            />
+    </head>
+    <body>
+        <!-- ===== HEADER ===== -->
+        <header class="site-header">
+            <div class="header-top">
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="index.html">
+                        <img
+                            src="assets/image/Logo_Sports_Fashion.png"
+                            alt="SPORTS FASHION"
+                            />
+                    </a>
+                </div>
+
+                <!-- Thanh tìm kiếm -->
+                <div class="search-bar">
+                    <form>
+                        <input type="text" placeholder="Tìm kiếm sản phẩm, danh mục..." />
+                        <button type="submit">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Liên hệ, giỏ hàng, tài khoản -->
+                <div class="header-right">
+                    <a href="tel:0338213328" class="hotline">
+                        <i class="fa-solid fa-phone"></i><span>0338213328</span>
+                    </a>
+                    <a href="#" class="cart">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Giỏ hàng</span> <span class="cart-count">0</span>
+                    </a>
+                    <a href="register.html" class="account">
+                        <i class="fa-regular fa-user"></i> <span>Tài khoản</span>
+                    </a>
+                    <div class="language-switch">
+                        <select id="languageSelect">
+                            <option value="vi" selected>VI</option>
+                            <option value="en">EN</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MENU ĐIỀU HƯỚNG ===== -->
+            <nav class="main-nav">
+                <ul>
+                    <li>
+                        <a href="#">MÔN THỂ THAO</a>
+                        <ul class="dropdown">
+                            <li><a href="#">Bóng đá</a></li>
+                            <li><a href="#">Bóng rổ</a></li>
+                            <li><a href="#">Bóng chuyền</a></li>
+                            <li><a href="#">Cầu lông</a></li>
+                            <li><a href="#">Gym & Workout</a></li>
+                            <li><a href="#">Chạy bộ & Đi bộ</a></li>
+                            <li><a href="#">Pickleball</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">THỂ THAO NAM</a>
+                        <ul class="dropdown">
+                            <li><a href="#">Quần áo thể thao nam</a></li>
+                            <li><a href="#">Giày thể thao nam</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">THỂ THAO NỮ</a>
+                        <ul class="dropdown">
+                            <li><a href="#">Quần áo thể thao nữ</a></li>
+                            <li><a href="#">Giày thể thao nữ</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">PHỤ KIỆN THỂ THAO</a>
+                        <ul class="dropdown">
+                            <li><a href="#">Balo, túi thể thao</a></li>
+                            <li><a href="#">Bình nước thể thao</a></li>
+                            <li><a href="#">Tất thể thao</a></li>
+                            <li><a href="#">Khăn, băng cổ tay</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">ƯU ĐÃI</a></li>
+                    <li><a href="#">GIỚI THIỆU</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- ===== MAIN ===== -->
+        <main>
+            <!-- BANNER -->
+            <section class="banner-slider">
+                <div class="slides">
+                    <img src="assets/image/Banner1.png" alt="Banner 1" class="active" />
+                    <img src="assets/image/Banner2.png" alt="Banner 2" />
+                    <img src="assets/image/Banner3.png" alt="Banner 3" />
+                    <img src="assets/image/Banner4.png" alt="Banner 4" />
+                </div>
+                <!-- Nút điều hướng -->
+                <button class="prev">&#10094;</button>
+                <button class="next">&#10095;</button>
+                <!-- Dots -->
+                <div class="dots"></div>
+            </section>
+
+            <!-- DANH MỤC NỔI BẬT -->
+            <section class="featured-categories">
+                <h2>🏆 DANH MỤC NỔI BẬT 🏆</h2>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <img src="assets/image/Danh_muc_bong_da.jpg" alt="Bóng đá" />
+                        <h3>Bóng đá</h3>
+                    </div>
+                    <div class="category-card">
+                        <img src="assets/image/Danh_muc_bong_ro.jpg" alt="Bóng rổ" />
+                        <h3>Bóng rổ</h3>
+                    </div>
+                    <div class="category-card">
+                        <img src="assets/image/Danh_muc_cau_long.jpg" alt="Cầu lông" />
+                        <h3>Cầu lông</h3>
+                    </div>
+                    <div class="category-card">
+                        <img src="assets/image/Danh_muc_pickleball.jpg" alt="Pickleball" />
+                        <h3>Pickleball</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SẢN PHẨM MỚI -->
+            <section class="product-section">
+                <h2>🆕 SẢN PHẨM MỚI 🆕</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img
+                            src="assets/image/Ao_Real_Madrid_25-26.jpg"
+                            alt="Áo Real Madrid 25/26"
+                            />
+                        <div class="product-info">
+                            <h4>Áo Real Madrid 25/26</h4>
+                            <p class="price">299.000 ₫</p>
+                            <div class="product-actions">
+                                <a href="#" class="btn-detail">Xem chi tiết</a>
+                                <a href="#" class="btn-add">Thêm vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img
+                            src="assets/image/Ao_Manchester_United_25-26.jpg"
+                            alt="Giày bóng đá Adidas Predator Accuracy"
+                            />
+                        <div class="product-info">
+                            <h4>Giày bóng đá</h4>
+                            <p class="price">999.000 ₫</p>
+                            <div class="product-actions">
+                                <a href="#" class="btn-detail">Xem chi tiết</a>
+                                <a href="#" class="btn-add">Thêm vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img
+                            src="assets/image/Ao_Manchester_United_25-26.jpg"
+                            alt="Áo Manchester United 25/26"
+                            />
+                        <div class="product-info">
+                            <h4>Áo Manchester United 25/26</h4>
+                            <p class="price">199.000 ₫</p>
+                            <div class="product-actions">
+                                <a href="#" class="btn-detail">Xem chi tiết</a>
+                                <a href="#" class="btn-add">Thêm vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img
+                            src="assets/image/Ao_Manchester_United_25-26.jpg"
+                            alt="Giày bóng đá Toni 11 Pro"
+                            />
+                        <div class="product-info">
+                            <h4>Giày bóng đá</h4>
+                            <p class="price">1.299.000 ₫</p>
+                            <div class="product-actions">
+                                <a href="#" class="btn-detail">Xem chi tiết</a>
+                                <a href="#" class="btn-add">Thêm vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SẢN PHẨM BÁN CHẠY -->
+            <section class="product-section">
+                <h2>🔥 SẢN PHẨM BÁN CHẠY 🔥</h2>
+
+                <div class="category">
+                    <h3>⚽ Bóng đá</h3>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt="Áo Paris Saint-Germain 25/26"
+                                />
+                            <div class="product-info">
+                                <h4>Áo bóng đá PSG 2025</h4>
+                                <p class="price">799.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Giày Nike Phantom GX</h4>
+                                <p class="price">2.499.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Bóng đá Adidas Al Rihla</h4>
+                                <p class="price">999.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Găng tay thủ môn Puma</h4>
+                                <p class="price">699.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Bóng rổ -->
+                <div class="category">
+                    <h3>🏀 Bóng rổ</h3>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Áo bóng đá PSG 2025</h4>
+                                <p class="price">799.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Giày Nike Phantom GX</h4>
+                                <p class="price">2.499.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Bóng đá Adidas Al Rihla</h4>
+                                <p class="price">999.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Găng tay thủ môn Puma</h4>
+                                <p class="price">699.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Bóng chuyền -->
+                <div class="category">
+                    <h3>🏐 Bóng chuyền</h3>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Áo bóng đá PSG 2025</h4>
+                                <p class="price">799.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Giày Nike Phantom GX</h4>
+                                <p class="price">2.499.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Bóng đá Adidas Al Rihla</h4>
+                                <p class="price">999.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Găng tay thủ môn Puma</h4>
+                                <p class="price">699.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Cầu lông -->
+                <div class="category">
+                    <h3>🏸 Cầu lông</h3>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Áo bóng đá PSG 2025</h4>
+                                <p class="price">799.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Giày Nike Phantom GX</h4>
+                                <p class="price">2.499.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Bóng đá Adidas Al Rihla</h4>
+                                <p class="price">999.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Găng tay thủ môn Puma</h4>
+                                <p class="price">699.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Gym & Workout -->
+                <div class="category">
+                    <h3>🏋️ Gym & Workout</h3>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Áo bóng đá PSG 2025</h4>
+                                <p class="price">799.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Giày Nike Phantom GX</h4>
+                                <p class="price">2.499.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Bóng đá Adidas Al Rihla</h4>
+                                <p class="price">999.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Găng tay thủ môn Puma</h4>
+                                <p class="price">699.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. Chạy bộ & Đi bộ -->
+                <div class="category">
+                    <h3>🏃 Chạy bộ & Đi bộ</h3>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Áo bóng đá PSG 2025</h4>
+                                <p class="price">799.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Giày Nike Phantom GX</h4>
+                                <p class="price">2.499.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Bóng đá Adidas Al Rihla</h4>
+                                <p class="price">999.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Găng tay thủ môn Puma</h4>
+                                <p class="price">699.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Pickleball -->
+                <div class="category">
+                    <h3>🏓 Pickleball</h3>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Áo bóng đá PSG 2025</h4>
+                                <p class="price">799.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Giày Nike Phantom GX</h4>
+                                <p class="price">2.499.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                            <div class="product-info">
+                                <h4>Bóng đá Adidas Al Rihla</h4>
+                                <p class="price">999.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-card">
+                            <img
+                                src="assets/image/Ao_Manchester_United_25-26.jpg"
+                                alt=""
+                                />
+                            <div class="product-info">
+                                <h4>Găng tay thủ môn Puma</h4>
+                                <p class="price">699.000 ₫</p>
+                                <div class="product-actions">
+                                    <a href="#" class="btn-detail">Xem chi tiết</a>
+                                    <a href="#" class="btn-add">Thêm vào giỏ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FLASH SALE -->
+            <section class="flash-sale">
+                <h2>⚡ FLASH SALE HÔM NAY ⚡</h2>
+                <div class="countdown">Kết thúc sau: 07:59:59</div>
+
+                <div class="flash-sale-products">
+                    <div class="product-card">
+                        <img src="assets/image/Ao_Manchester_United_25-26.jpg" alt="" />
+                        <div class="product-info">
+                            <h4>Tất Adidas Performance</h4>
+                            <p class="price">
+                                <del>499.000 ₫</del> <span class="sale">399.000 ₫</span>
+                            </p>
+                            <div class="product-actions">
+                                <a href="#" class="btn-detail">Xem chi tiết</a>
+                                <a href="#" class="btn-add">Thêm vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img
+                            src="assets/image/Ao_Manchester_United_25-26.jpg"
+                            alt=""
+                            />
+                        <div class="product-info">
+                            <h4>Vợt cầu lông Yonex Astrox 100ZZ</h4>
+                            <p class="price">
+                                <del>2.500.000 ₫</del> <span class="sale">2.050.000 ₫</span>
+                            </p>
+                            <div class="product-actions">
+                                <a href="#" class="btn-detail">Xem chi tiết</a>
+                                <a href="#" class="btn-add">Thêm vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="site-footer">
+            <div class="footer-widgets">
+                <div class="widget">
+                    <h4>Thông tin chung</h4>
+                    <p>Sports Fashion - Thời trang thể thao hiện đại</p>
+                    <p>Địa chỉ: Chung cư Ba Hàng A, 282 Lĩnh Nam, Hoàng Mai, Hà Nội</p>
+                    <p>Số điện thoại: 0338 213 328</p>
+                    <p>Email: info@sportsfashion.vn</p>
+                </div>
+                <div class="widget">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Sản phẩm</a></li>
+                        <li><a href="#">Ưu đãi</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                    </ul>
+                </div>
+                <div class="widget">
+                    <h4>Chính sách khách hàng</h4>
+                    <ul>
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Chính sách vận chuyển</a></li>
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Thanh toán & giao hàng</a></li>
+                    </ul>
+                </div>
+                <div class="widget">
+                    <h4>Phương thức thanh toán</h4>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fas fa-mobile-alt"></i>
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h4>Mạng xã hội</h4>
+                    <div class="social-icons">
+                        <a
+                            href="https://www.facebook.com/thien.leht.9"
+                            target="_blank"
+                            title="Facebook"
+                            ><i class="fab fa-facebook-f"></i
+                            ></a>
+                        <a
+                            href="https://www.instagram.com/tienthien1524/"
+                            target="_blank"
+                            title="Instagram"
+                            ><i class="fab fa-instagram"></i
+                            ></a>
+                        <a
+                            href="https://www.tiktok.com/@ltt15022004"
+                            target="_blank"
+                            title="TikTok"
+                            ><i class="fab fa-tiktok"></i
+                            ></a>
+                        <a
+                            href="https://www.youtube.com/@thienle2201"
+                            target="_blank"
+                            title="YouTube"
+                            ><i class="fab fa-youtube"></i
+                            ></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2025 <strong>SPORTS FASHION</strong> — Bản quyền thuộc về
+                <b>Lê Tiến Thiên</b>.
+            </div>
+        </footer>
+        <button class="scroll-top"><i class="fa-solid fa-arrow-up"></i></button>
+
+        <script src="assets/js/script.js" type="text/javascript"></script>
+    </body>
+</html>
